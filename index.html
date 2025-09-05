@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Try-On Studio</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@1.0.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Virtual Try-On Studio</h1>
+            <p>Upload a photo of a person and images of a dress and/or jewellery to see them combined.</p>
+        </header>
+
+        <div class="io-container">
+            <section class="input-section" aria-labelledby="input-heading">
+                <h2 id="input-heading" class="sr-only">Image Inputs</h2>
+                <div class="card-container">
+                    <div class="card">
+                        <h3>1. Person</h3>
+                        <div class="image-preview" id="person-preview-container">
+                            <img id="person-preview" src="https://storage.googleapis.com/app-assets-59b04/person-placeholder.svg" alt="Preview of person image" />
+                        </div>
+                        <label for="person-upload" class="upload-btn">Upload Image</label>
+                        <input type="file" id="person-upload" accept="image/*" class="sr-only">
+                    </div>
+
+                    <div class="card">
+                        <h3>2. Dress</h3>
+                        <div class="image-preview" id="dress-preview-container">
+                            <img id="dress-preview" src="https://storage.googleapis.com/app-assets-59b04/dress-placeholder.svg" alt="Preview of dress image" />
+                        </div>
+                        <label for="dress-upload" class="upload-btn">Upload Image</label>
+                        <input type="file" id="dress-upload" accept="image/*" class="sr-only">
+                    </div>
+
+                    <div class="card">
+                        <h3>3. Jewellery</h3>
+                        <div class="image-preview" id="jewellery-preview-container">
+                            <img id="jewellery-preview" src="https://storage.googleapis.com/app-assets-59b04/jewellery-placeholder.svg" alt="Preview of jewellery image" />
+                        </div>
+                        <label for="jewellery-upload" class="upload-btn">Upload Image</label>
+                        <input type="file" id="jewellery-upload" accept="image/*" class="sr-only">
+                    </div>
+                </div>
+            </section>
+
+            <section class="output-section" aria-labelledby="output-heading">
+                <h2 id="output-heading">Result</h2>
+                <div id="output-image-container">
+                    <p id="output-placeholder">Your generated image will appear here.</p>
+                    <div id="loading-spinner" class="hidden loading-spinner"></div>
+                </div>
+                 <button id="generate-btn" disabled>Generate</button>
+            </section>
+        </div>
+    </main>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
